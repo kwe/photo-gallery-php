@@ -79,4 +79,11 @@ php artisan octane:install --server=frankenphp
 php artisan octane:start
 ```
 
-The first command offers to download the FrankenPHP binary. Run `php artisan octane:reload` after each deploy. Workers already keep their database connections open, so `DB_PERSISTENT` isn't needed.
+The first command offers to download the FrankenPHP binary, which includes its own PHP. That PHP only accepts uploads up to 2 MB, so put these limits in a `php.ini` file and set the `PHPRC` environment variable to its folder when you start Octane:
+
+```ini
+upload_max_filesize=20M
+post_max_size=25M
+```
+
+Run `php artisan octane:reload` after each deploy. Workers already keep their database connections open, so `DB_PERSISTENT` isn't needed.
